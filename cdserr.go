@@ -260,6 +260,8 @@ type UnsupportedError struct {
 	error
 }
 
+func (e *UnsupportedError) ErrorID() string { return "UNSUPPORTED_ERROR" }
+
 func NewUnsupportedError(err error, msg string) *UnsupportedError {
 	return &UnsupportedError{error: wrapErrorIfNeeded(err, msg)}
 }

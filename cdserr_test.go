@@ -45,11 +45,18 @@ func TestWellKnownErrorsChecking(t *testing.T) {
 	}{
 		{cdserr.NewFatalError(nil, "error message"), cdserr.IsFatalError},
 		{cdserr.NewAlreadyExistsError(nil, "error message"), cdserr.IsAlreadyExistsError},
-		{cdserr.NewAuthenticationError(nil, "error message"), cdserr.IsAuthenticationError},
 		{cdserr.NewNotExistsError(nil, "error message"), cdserr.IsNotExistsError},
 		{cdserr.NewAuthenticationError(nil, "error message"), cdserr.IsAuthenticationError},
 		{cdserr.NewAuthorizationError(nil, "error message"), cdserr.IsAuthorizationError},
 		{cdserr.NewBusyError(nil, "error message"), cdserr.IsBusyError},
+		{cdserr.NewInvalidParameterError(nil, "error message"), cdserr.IsInvalidParameterError},
+		{cdserr.NewInsufficientResourceError(nil, "error message"), cdserr.IsInsufficientResourceError},
+		{cdserr.NewIllegalOperationError(nil, "error message"), cdserr.IsIllegalOperationError},
+		{cdserr.NewTimeoutError(nil, "error message"), cdserr.IsTimeoutError},
+		{cdserr.NewLicenseError(nil, "error message"), cdserr.IsLicenseError},
+		{cdserr.NewNetworkError(nil, "error message"), cdserr.IsNetworkError},
+		{cdserr.NewIOError(nil, "error message"), cdserr.IsIOError},
+		{cdserr.NewUnsupportedError(nil, "error message"), cdserr.IsUnsupportedError},
 	}
 	for _, test := range tests {
 		t.Run(reflect.TypeOf(test.err).String(), func(t *testing.T) {
